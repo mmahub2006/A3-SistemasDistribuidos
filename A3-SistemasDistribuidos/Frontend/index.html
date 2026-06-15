@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gerenciador de Tarefas</title>
+</head>
+<body>
+
+<h1>Gerenciador de Tarefas</h1>
+
+<button onclick="listar()">Listar Tarefas</button>
+
+<hr>
+
+<div id="resultado"></div>
+
+<script>
+
+function listar(){
+
+fetch("http://127.0.0.1:5000/tarefas")
+.then(response => response.json())
+.then(dados => {
+
+let html = "";
+
+dados.forEach(tarefa => {
+
+html += `
+<p>
+<b>${tarefa.titulo}</b> -
+${tarefa.status}
+</p>
+`;
+
+});
+
+document.getElementById("resultado").innerHTML = html;
+
+})
+.catch(erro => {
+
+document.getElementById("resultado").innerHTML =
+"Erro ao carregar tarefas";
+
+console.log(erro);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
